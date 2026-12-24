@@ -14,7 +14,7 @@
  * - Nút "Chọn khóa này" (thẻ khóa học, trang chi tiết) chọn sẵn khóa đó trong ô "Khóa học":
  *   trên trang chủ qua sự kiện app:choosecourse, từ trang khác qua đường dẫn index.html?khoa=<id>.
  */
-import { courses, sessions } from './data.js';
+import { computerOptions, courses, sessions } from './data.js';
 import { fillTemplate, pick, t } from './i18n.js';
 
 const NAME_MAX_LENGTH = 50;
@@ -26,6 +26,7 @@ const nameInput = document.getElementById('studentName');
 const gradeSelect = document.getElementById('studentGrade');
 const courseSelect = document.getElementById('courseChoice');
 const sessionBox = document.getElementById('sessionChoices');
+const computerBox = document.getElementById('computerChoices');
 const preview = document.getElementById('messagePreview');
 const openZaloLink = document.getElementById('openZalo');
 const copyButton = document.getElementById('copyMessage');
@@ -68,25 +69,36 @@ function renderCourseOptions() {
   fillSelect(courseSelect, t('signup.coursePlaceholder'), options);
 }
 
-function renderSessionOptions() {
-  const checkedValue = sessionBox.querySelector('input:checked')?.value;
-  sessionBox.replaceChildren(...sessions.map((session) => {
+/** Mã của nút đang được chọn trong một nhóm (chưa chọn thì là ''). */
+function checkedValue(box) {
+  return box.querySelector('input:checked')?.value ?? '';
+}
+
+/**
+ * Vẽ một nhóm nút chọn (buổi học, máy tính) từ danh sách trong data.js: { id, label, time? }.
+ * `time` có thì hiện trong ngoặc sau chữ, luôn trên một dòng.
+ */
+function renderChoiceTiles(box, groupName, options) {
+  const currentValue = checkedValue(box);
+  box.replaceChildren(...options.map((option) => {
     const tile = document.createElement('label');
     tile.className = 'option-tile';
 
     const radio = document.createElement('input');
     radio.type = 'radio';
-    radio.name = 'session'; // cần name để các nút cùng nhóm; giá trị là mã buổi học, không phải dữ liệu cá nhân
-    radio.value = session.id;
+    // Cần name để các nút cùng nhóm. Nút chỉ có khi JavaScript chạy, mà JavaScript chặn gửi form,
+    // nên lựa chọn không lọt lên địa chỉ trang.
+    radio.name = groupName;
+    radio.value = option.id;
     radio.className = 'form-check-input';
-    radio.checked = session.id === checkedValue;
+    radio.checked = option.id === currentValue;
 
     const text = document.createElement('span');
-    text.textContent = pick(session.label);
-    if (session.time) {
+    text.textContent = pick(option.label);
+    if (option.time) {
       const time = document.createElement('span');
       time.className = 'text-nowrap';
-      time.textContent = `(${pick(session.time)})`;
+      time.textContent = `(${pick(option.time)})`;
       text.append(' ', time);
     }
 
@@ -102,11 +114,12 @@ function readForm() {
     name: cleanName(nameInput.value),
     grade: gradeSelect.value,
     courseId: courseSelect.value,
-    sessionId: sessionBox.querySelector('input:checked')?.value ?? '',
+    sessionId: checkedValue(sessionBox),
+    computerId: checkedValue(computerBox),
   };
 }
 
-/** Tên buổi kèm giờ, ví dụ "Tối thứ 2 – thứ 6 (18h – 20h)". */
+/** Tên buổi, kèm giờ nếu data.js có ghi giờ, ví dụ "Tối thứ 2 – thứ 6 (18h – 20h)". */
 function sessionText(session) {
   return session.time ? `${pick(session.label)} (${pick(session.time)})` : pick(session.label);
 }
@@ -115,6 +128,7 @@ function composeMessage(values) {
   const empty = t('signup.empty');
   const course = courses.find((item) => item.id === values.courseId);
   const session = sessions.find((item) => item.id === values.sessionId);
+  const computer = computerOptions.find((item) => item.id === values.computerId);
 
   let courseText = empty;
   if (values.courseId === ADVICE_VALUE) courseText = t('signup.courseAdvice');
@@ -125,6 +139,7 @@ function composeMessage(values) {
     grade: values.grade ? fillTemplate(t('signup.gradeOption'), { n: values.grade }) : empty,
     course: courseText,
     session: session ? sessionText(session) : empty,
+    computer: computer ? pick(computer.label) : empty,
   });
 }
 
@@ -148,12 +163,12 @@ function setFieldError(control, errorId, hasError) {
 /** Kiểm tra cả form. Trả về ô đầu tiên còn thiếu (hoặc null nếu đủ). */
 function validate() {
   const values = readForm();
-  const sessionFieldset = sessionBox.closest('fieldset');
   const checks = [
     [nameInput, 'studentNameError', !values.name],
     [gradeSelect, 'studentGradeError', !values.grade],
     [courseSelect, 'courseChoiceError', !values.courseId],
-    [sessionFieldset, 'sessionChoiceError', !values.sessionId],
+    [sessionBox.closest('fieldset'), 'sessionChoiceError', !values.sessionId],
+    [computerBox.closest('fieldset'), 'computerChoiceError', !values.computerId],
   ];
   let firstInvalid = null;
   for (const [control, errorId, hasError] of checks) {
@@ -226,7 +241,8 @@ async function copyMessage(successKey, instantFirst = false) {
 function renderAll() {
   renderGradeOptions();
   renderCourseOptions();
-  renderSessionOptions();
+  renderChoiceTiles(sessionBox, 'session', sessions);
+  renderChoiceTiles(computerBox, 'computer', computerOptions);
   updatePreview();
   if (showErrors) validate();
   setStatus('');
@@ -294,14 +310,5 @@ if (form && preview) {
       root.style.scrollBehavior = '';
       nameInput.focus({ preventScroll: true });
     });
-  }
-
-  // Form đang hiện trên màn hình thì ẩn nút Zalo/Facebook nổi, để chúng không che ô nhập
-  // và nút của form (form đã có nút "Mở Zalo" riêng). Cuộn qua khỏi form thì hiện lại.
-  const contactFabs = document.querySelector('.contact-fabs');
-  if (contactFabs && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      contactFabs.classList.toggle('is-hidden', entry.isIntersecting);
-    }).observe(form);
   }
 }

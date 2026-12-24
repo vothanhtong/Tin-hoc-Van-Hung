@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.detail.title">Chi tiết khóa học – Tin học Vạn Hưng</title>
+  <meta name="description" content="Nội dung học và cách đăng ký từng khóa Scratch tại Tin học Vạn Hưng, Khánh Hòa.">
+
+  <!-- Biểu tượng trên tab trình duyệt (favicon) và khi lưu ra màn hình điện thoại -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 
   <script>
     // Mặc định giao diện sáng. Nếu người xem đã chọn sáng/tối hoặc ngôn ngữ thì áp dụng TRƯỚC khi vẽ trang, để không bị nháy màu.
@@ -43,7 +50,6 @@
         <ul class="navbar-nav">
           <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Trang chủ</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#khoa-hoc" data-i18n="nav.courses">Khóa học</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#lich-hoc" data-i18n="nav.schedule">Lịch học</a></li>
           <li class="nav-item"><a class="nav-link" href="#lien-he" data-i18n="nav.contact">Liên hệ</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#gioi-thieu" data-i18n="nav.teacher">Người dạy</a></li>
         </ul>
@@ -98,13 +104,6 @@
             <h2 id="detail-info-title" class="detail-heading" data-i18n="detail.infoTitle">Thông tin lớp</h2>
             <ul class="info-list">
               <li>
-                <span class="icon-box" aria-hidden="true"><i class="bi bi-calendar-week"></i></span>
-                <span>
-                  <span class="info-label" data-i18n="signup.timeLabel">Lịch học</span>
-                  <span class="info-value" data-i18n="signup.timeValue">Tối 18h&nbsp;–&#8288;&nbsp;20h từ thứ 2 đến Chủ nhật. Thứ 7, Chủ nhật thêm sáng 7h&nbsp;–&#8288;&nbsp;9h và chiều 14h&nbsp;–&#8288;&nbsp;16h</span>
-                </span>
-              </li>
-              <li>
                 <span class="icon-box" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
                 <span>
                   <span class="info-label" data-i18n="signup.placeLabel">Địa điểm</span>
@@ -119,7 +118,7 @@
                 </span>
               </li>
             </ul>
-            <div class="detail-actions">
+            <div class="detail-actions" data-hide-fabs>
               <a id="detailChoose" class="btn btn-gradient" href="index.html#dang-ky">
                 <span data-i18n="detail.choose">Chọn khóa này</span>
                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -136,7 +135,7 @@
             <span class="text-gradient" data-i18n="detail.notFoundHighlight">khóa học này</span>
           </h1>
           <p class="lead-text not-found-desc" data-i18n="detail.notFoundDesc">Đường dẫn có thể bị gõ sai, hoặc khóa học này không còn mở. Ba mẹ xem các khóa đang mở ở trang chủ.</p>
-          <div class="action-row">
+          <div class="action-row" data-hide-fabs>
             <a class="btn btn-gradient" href="index.html#khoa-hoc" data-i18n="hero.viewCourses">Xem khóa học</a>
             <a class="btn btn-ghost" href="index.html">
               <i class="bi bi-house" aria-hidden="true"></i>
@@ -161,16 +160,6 @@
           <a class="brand" href="index.html"><i class="bi bi-rocket-takeoff-fill brand-icon" aria-hidden="true"></i><span>Tin học <span class="text-gradient">Vạn Hưng</span></span></a>
           <p class="footer-about" data-i18n="footer.about">Lớp Tin học, Scratch và AI cho học sinh ở Vạn Hưng, Khánh Hòa.</p>
         </div>
-
-        <nav aria-labelledby="footer-links-title">
-          <h2 id="footer-links-title" class="footer-heading" data-i18n="footer.quickLinks">Xem nhanh</h2>
-          <ul class="footer-links">
-            <li><a href="index.html#khoa-hoc" data-i18n="nav.courses">Khóa học</a></li>
-            <li><a href="index.html#lich-hoc" data-i18n="nav.schedule">Lịch học</a></li>
-            <li><a href="index.html#gioi-thieu" data-i18n="nav.teacher">Người dạy</a></li>
-            <li><a href="index.html#dang-ky" data-i18n="nav.signup">Đăng ký học</a></li>
-          </ul>
-        </nav>
 
         <!-- Liên hệ: chỉ hiện link, không in số điện thoại (tránh bị spam) -->
         <div id="lien-he">

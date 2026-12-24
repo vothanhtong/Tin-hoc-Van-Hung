@@ -31,7 +31,7 @@ const EN_TEXT = {
   'nav.menu': 'Menu',
   'nav.home': 'Home',
   'nav.courses': 'Courses',
-  'nav.schedule': 'Schedule',
+  'nav.schedule': 'Schedule', // link "Lịch học": đang bỏ khỏi menu (lịch tạm ẩn), giữ lại để hiện lại sau
   'nav.contact': 'Contact',
   'nav.teacher': 'Teacher',
   'nav.signup': 'Sign up',
@@ -40,9 +40,9 @@ const EN_TEXT = {
   'hero.eyebrow': 'Computing classes for kids in Vạn Hưng',
   'hero.titleLine1': 'Today they explore technology,',
   'hero.titleLine2': 'tomorrow they shape the future.',
-  'hero.desc': 'Evening classes on weekdays and weekends, right here in Dốc Đá Trắng, Vạn Hưng. '
+  'hero.desc': 'Classes are held right here in Dốc Đá Trắng, Vạn Hưng. '
     + 'Students learn to use computers, code with Scratch and get to know AI along a path suited to their age. '
-    + 'Teacher Tòng, a Vạn Hưng local, teaches every class and keeps a close eye on each student.',
+    + 'Teacher Tòng teaches every class and keeps a close eye on each student.',
   'hero.trial': 'Book a trial class',
   'hero.viewPath': 'See the learning path',
   'hero.viewCourses': 'View courses',
@@ -70,6 +70,7 @@ const EN_TEXT = {
   'courses.titleBefore': 'Find the right',
   'courses.titleHighlight': 'course',
   'courses.titleAfter': '',
+  // Phần Lịch học: đang tạm ẩn (nằm trong <template> ở index.html), giữ lại để hiện lại sau
   'schedule.titleHighlight': 'Class schedule',
   'schedule.titleAfter': 'for the week',
   'schedule.eyebrow': 'When we meet',
@@ -93,11 +94,8 @@ const EN_TEXT = {
   'signup.step2': 'Tap “Open Zalo” – the message is copied for you',
   'signup.step3': 'Paste it into the chat with the teacher and send',
   'signup.placeLabel': 'Location',
-  'signup.timeLabel': 'Schedule',
-  // \u2060 (nối chữ) và \u00A0 (khoảng trắng không ngắt) giữ khung giờ trên một dòng
-  'signup.timeValue': 'Evenings 6–\u20608\u00A0pm, Monday to Sunday. Saturday and Sunday also 7–\u20609\u00A0am and 2–\u20604\u00A0pm',
   'signup.privacy': 'This page does not store your child’s details. The message only reaches the teacher when you send it yourself in Zalo.',
-  'signup.formNote': 'Please fill in all 4 fields below.',
+  'signup.formNote': 'Please fill in all 5 fields below.',
   'signup.nameLabel': 'Student’s name',
   'signup.nameError': 'Please enter your child’s name.',
   'signup.gradeLabel': 'School grade',
@@ -106,6 +104,8 @@ const EN_TEXT = {
   'signup.courseError': 'Please choose a course.',
   'signup.sessionLabel': 'Preferred time',
   'signup.sessionError': 'Please choose a time.',
+  'signup.computerLabel': 'Does your child have a computer?',
+  'signup.computerError': 'Please choose Yes or Not yet.',
   'signup.previewLabel': 'Message to the teacher',
   'signup.openZalo': 'Open Zalo',
   'signup.copy': 'Copy message',
@@ -129,7 +129,6 @@ const EN_TEXT = {
 
   // Footer
   'footer.about': 'Computing, Scratch and AI classes for students in Vạn Hưng, Khánh Hòa.',
-  'footer.quickLinks': 'Quick links',
   'footer.contact': 'Contact',
   'footer.teacher': 'Teacher',
   'footer.zalo': 'Message on Zalo',
@@ -169,6 +168,7 @@ const UI_TEXT = {
       + '- Lớp: {grade}\n'
       + '- Khóa học: {course}\n'
       + '- Buổi học mong muốn: {session}\n'
+      + '- Máy tính: {computer}\n'
       + 'Nhờ thầy tư vấn và hẹn buổi học thử giúp. Cảm ơn thầy!',
     'signup.invalid': 'Còn thiếu thông tin. Ba mẹ xem lại các mục được đánh dấu.',
     'signup.copied': 'Đã sao chép tin nhắn. Mở Zalo, dán vào khung chat với thầy Tòng và bấm gửi.',
@@ -202,6 +202,7 @@ const UI_TEXT = {
       + '- Grade: {grade}\n'
       + '- Course: {course}\n'
       + '- Preferred time: {session}\n'
+      + '- Has a computer: {computer}\n'
       + 'Could you advise us and arrange a trial class? Thank you!',
     'signup.invalid': 'Some details are missing. Please check the highlighted fields.',
     'signup.copied': 'Message copied. Open Zalo, paste it into the chat with Teacher Tòng and send.',

@@ -2,9 +2,11 @@
  * main.js — Hành vi dùng chung cho mọi trang:
  * 1. Song ngữ Việt / Anh (nút EN / VI trên menu).
  * 2. Giao diện sáng / tối (nút mặt trăng / mặt trời trên menu), mặc định sáng.
- * 3. Trên điện thoại, bấm một link trong menu xổ xuống thì menu tự đóng.
+ * 3. Menu điện thoại: bấm một link thì menu tự đóng; mở bằng bàn phím thì con trỏ vào mục đầu tiên, Esc để đóng.
  * 4. Link liên hệ (thẻ có data-contact="zalo" ...) lấy từ `contact` trong data.js.
- * 5. Trang chủ: vẽ lịch học 7 ngày và phần người dạy từ data.js.
+ * 5. Nút Zalo / Facebook nổi tự ẩn khi nhóm nút chính của trang đang hiện (thẻ có data-hide-fabs).
+ * 6. Trang chủ: vẽ phần người dạy từ data.js, và lịch học 7 ngày nếu phần Lịch học đang hiện
+ *    (hiện đang tạm ẩn trong <template> nên không có #weekGrid, bước này được bỏ qua).
  *
  * Lựa chọn ngôn ngữ và giao diện được nhớ trong trình duyệt (localStorage).
  * Đoạn script nhỏ trong <head> của mỗi trang đọc lại lựa chọn này trước khi vẽ trang,
@@ -18,6 +20,7 @@ const root = document.documentElement;
 const themeButton = document.getElementById('themeToggle');
 const languageButton = document.getElementById('langToggle');
 const navMenu = document.getElementById('mainNav');
+const menuToggler = document.querySelector('.navbar-toggler');
 
 /* ---------- Giao diện sáng / tối ---------- */
 
@@ -80,6 +83,38 @@ function closeMobileMenu() {
 navMenu?.addEventListener('click', (event) => {
   if (event.target.closest('a')) closeMobileMenu();
 });
+
+// Trong HTML, các mục menu nằm TRƯỚC nút ☰ (để máy tính hiện menu bên trái, nút bên phải),
+// nên mở menu bằng bàn phím rồi bấm Tab sẽ đi xuống nội dung trang. Vì vậy: mở xong thì đưa
+// con trỏ vào mục đầu tiên của menu. Bấm chuột / chạm thì không hiện viền focus.
+navMenu?.addEventListener('shown.bs.collapse', () => {
+  if (document.activeElement === menuToggler) navMenu.querySelector('a')?.focus();
+});
+
+// Esc: đóng menu và trả con trỏ về nút ☰
+document.querySelector('.site-nav')?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !navMenu?.classList.contains('show')) return;
+  closeMobileMenu();
+  menuToggler?.focus();
+});
+
+/* ---------- Nút Zalo / Facebook nổi ---------- */
+// Khi nhóm nút chính của trang (nút ở đầu trang, form đăng ký...) đang hiện trên màn hình thì ẩn
+// nút nổi, để nút nổi không che các nút đó (trên điện thoại chúng rộng hết màn hình). Cuộn qua thì hiện lại.
+// Muốn thêm chỗ cần ẩn: đặt thuộc tính data-hide-fabs vào thẻ đó trong HTML.
+const contactFabs = document.querySelector('.contact-fabs');
+const fabBlockers = document.querySelectorAll('[data-hide-fabs]');
+if (contactFabs && fabBlockers.length && 'IntersectionObserver' in window) {
+  const blockersOnScreen = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) blockersOnScreen.add(entry.target);
+      else blockersOnScreen.delete(entry.target);
+    });
+    contactFabs.classList.toggle('is-hidden', blockersOnScreen.size > 0);
+  });
+  fabBlockers.forEach((element) => observer.observe(element));
+}
 
 /* ---------- Link liên hệ từ data.js ---------- */
 /* Link trong HTML vẫn có sẵn địa chỉ (dùng được khi JavaScript lỗi); ở đây ghi đè bằng địa chỉ trong data.js. */
@@ -149,6 +184,11 @@ function renderTeacherPhoto() {
       caption.remove();
       placeholder.hidden = false;
     });
+    // Ghi kích thước ảnh để trình duyệt chừa sẵn chỗ (ảnh tải muộn cũng không làm trang xô lệch)
+    if (teacher.photoWidth && teacher.photoHeight) {
+      image.width = teacher.photoWidth;
+      image.height = teacher.photoHeight;
+    }
     image.src = teacher.photo;
     photoBox.append(image, caption);
     placeholder.hidden = true;

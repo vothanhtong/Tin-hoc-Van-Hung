@@ -8,8 +8,10 @@
  *   - courses:      các khóa học. Mỗi khóa hiện thành một thẻ ở phần Khóa học, có trang chi tiết
  *                   khoa-hoc.html?id=<id>, và có trong ô "Khóa học" của form đăng ký.
  *                   Khóa có `showcase` còn hiện trong bộ thẻ ở phần "Giải pháp".
- *   - scheduleSlots, schedule: lịch học 7 ngày.
+ *   - scheduleSlots, schedule: lịch học 7 ngày. Phần "Lịch học" trên trang ĐANG TẠM ẨN (chờ sắp xếp lịch),
+ *                   dữ liệu vẫn giữ ở đây để hiện lại sau (xem README, mục "Lịch học").
  *   - sessions:     các buổi học để chọn trong form đăng ký.
+ *   - computerOptions: hai lựa chọn của câu "Con đã có máy tính chưa?" trong form đăng ký.
  *   - teacher:      phần giới thiệu người dạy.
  *
  * Icon: tên icon của Bootstrap Icons (https://icons.getbootstrap.com), ví dụ 'bi-puzzle'.
@@ -186,27 +188,43 @@ export const schedule = [
 
 /**
  * Buổi học để chọn trong form đăng ký (theo lịch ở trên). Đổi lịch thì sửa cả ở đây.
- * `time` (không bắt buộc): hiện trong ngoặc sau tên buổi, luôn nằm trên một dòng.
+ * `time` (không bắt buộc): giờ học, hiện trong ngoặc sau tên buổi, luôn nằm trên một dòng.
+ *   Hiện CHƯA ghi giờ vì lịch đang chờ sắp xếp. Khi có lịch, thêm lại cho từng buổi, ví dụ:
+ *   { id: 'toi-trong-tuan', label: { ... }, time: scheduleSlots.toi.time },
  */
 export const sessions = [
-  { id: 'toi-trong-tuan', label: { vi: 'Tối thứ 2 – thứ 6', en: 'Weekday evenings, Mon–Fri' }, time: scheduleSlots.toi.time },
-  { id: 'sang-cuoi-tuan', label: { vi: 'Sáng thứ 7, Chủ nhật', en: 'Weekend mornings, Sat–Sun' }, time: scheduleSlots.sang.time },
-  { id: 'chieu-cuoi-tuan', label: { vi: 'Chiều thứ 7, Chủ nhật', en: 'Weekend afternoons, Sat–Sun' }, time: scheduleSlots.chieu.time },
-  { id: 'toi-cuoi-tuan', label: { vi: 'Tối thứ 7, Chủ nhật', en: 'Weekend evenings, Sat–Sun' }, time: scheduleSlots.toi.time },
+  { id: 'toi-trong-tuan', label: { vi: 'Tối thứ 2 – thứ 6', en: 'Weekday evenings, Mon–Fri' } },
+  { id: 'sang-cuoi-tuan', label: { vi: 'Sáng thứ 7, Chủ nhật', en: 'Weekend mornings, Sat–Sun' } },
+  { id: 'chieu-cuoi-tuan', label: { vi: 'Chiều thứ 7, Chủ nhật', en: 'Weekend afternoons, Sat–Sun' } },
+  { id: 'toi-cuoi-tuan', label: { vi: 'Tối thứ 7, Chủ nhật', en: 'Weekend evenings, Sat–Sun' } },
   { id: 'linh-hoat', label: { vi: 'Buổi nào cũng được', en: 'Any time works' } },
+];
+
+/**
+ * Câu "Con đã có máy tính chưa?" trong form đăng ký. Chữ của lựa chọn cũng là chữ trong tin nhắn gửi thầy,
+ * ví dụ "- Máy tính: Chưa có".
+ */
+export const computerOptions = [
+  { id: 'da-co', label: { vi: 'Đã có', en: 'Yes' } },
+  { id: 'chua-co', label: { vi: 'Chưa có', en: 'Not yet' } },
 ];
 
 /**
  * Người dạy (thông tin lấy từ CV của thầy).
  * photo:        đường dẫn ảnh trong thư mục images/. Để trống photo: '' thì hiện khung "Ảnh thầy Tòng sẽ được cập nhật".
- *               Ảnh hiện tại: images/image.png (ảnh gốc, không cắt; trên trang chỉ hiện nhỏ lại theo bề rộng cột).
+ *               Ảnh hiện tại: images/nguoi-day.webp = ảnh gốc images/image.png thu nhỏ còn rộng 900px,
+ *               đủ khung, không cắt (khoảng 90 KB thay vì 2 MB).
+ * photoWidth, photoHeight: kích thước thật của ảnh (px). Trang giữ sẵn chỗ đúng cỡ cho ảnh, nên trang không bị
+ *               xô lệch khi ảnh tải xong (bấm "Đăng ký học thử" sẽ cuộn đúng tới form). Đổi ảnh thì sửa luôn 2 số này.
  * photoAlt:     mô tả ảnh cho người dùng trình đọc màn hình.
  * photoCaption: dòng chú thích dưới ảnh (để trống thì không hiện).
  */
 export const teacher = {
   name: { vi: 'Thầy Võ Thanh Tòng', en: 'Teacher Võ Thanh Tòng' },
   role: { vi: 'Người mở lớp và trực tiếp dạy', en: 'Founder and teacher' },
-  photo: 'images/image.png',
+  photo: 'images/nguoi-day.webp',
+  photoWidth: 900,
+  photoHeight: 979,
   photoAlt: {
     vi: 'Thầy Võ Thanh Tòng đứng cùng ba em học viên đang cầm giấy chứng nhận',
     en: 'Teacher Võ Thanh Tòng standing with three students holding their certificates',
@@ -217,13 +235,13 @@ export const teacher = {
   },
   story: {
     vi: [
-      'Thầy Tòng lớn lên ở Dốc Đá Trắng, là sinh viên ngành Hệ thống thông tin quản lý, Trường Đại học Nha Trang. '
+      'Thầy Tòng là sinh viên ngành Hệ thống thông tin quản lý, Trường Đại học Nha Trang. '
         + 'Thầy mở lớp để các em ở quê được học công nghệ.',
       'Thầy dạy theo hướng thực hành: các em tự làm sản phẩm, tự tìm và sửa lỗi. '
         + 'Lớp nhỏ nên thầy kèm sát được từng em.',
     ],
     en: [
-      'Teacher Tòng grew up in Dốc Đá Trắng and studies Management Information Systems at Nha Trang University. '
+      'Teacher Tòng studies Management Information Systems at Nha Trang University. '
         + 'He started these classes so that children back home can learn technology too.',
       'His lessons are hands-on: students build their own projects and learn to find and fix their own mistakes. '
         + 'Classes are small, so he can follow each child closely.',

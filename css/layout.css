@@ -178,10 +178,18 @@ html {
 
 /* Điện thoại và máy tính bảng: menu xổ xuống */
 @media (max-width: 991.98px) {
-  /* Hàng trên: logo | đổi ngôn ngữ, sáng/tối | nút menu. Danh sách link xổ xuống hàng dưới. */
+  /* Hàng trên: logo | đổi ngôn ngữ, sáng/tối | nút menu. Danh sách link xổ xuống bên dưới,
+     NẰM ĐÈ lên trang (không đẩy nội dung xuống): mở / đóng menu thì trang không bị giật,
+     và bấm một link thì trang cuộn đúng tới phần đó. Menu dài hơn màn hình thì cuộn trong menu. */
   .site-nav .navbar-collapse {
-    order: 99;
-    padding-bottom: 1rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--nav-height));
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    padding: 0 var(--gutter) 1rem;
   }
 
   .site-nav .nav-link {
@@ -1004,7 +1012,7 @@ html {
   }
 }
 
-/* Ẩn nút nổi khi form đăng ký đang hiện (visibility: hidden nên cũng không bấm/Tab tới được) */
+/* Ẩn nút nổi khi nhóm nút chính / form đăng ký đang hiện (js/main.js). visibility: hidden nên cũng không bấm/Tab tới được */
 .contact-fabs.is-hidden {
   visibility: hidden;
   opacity: 0;
@@ -1045,6 +1053,8 @@ html {
   padding-top: clamp(3rem, 6vw, 4rem);
 }
 
+/* 3 khối: giới thiệu | Liên hệ | Người dạy.
+   Điện thoại: xếp dọc. Máy tính bảng: giới thiệu một hàng, hai khối kia chung hàng dưới. Máy tính: 3 cột. */
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1055,11 +1065,20 @@ html {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 992px) {
+  /* Cột Liên hệ đủ rộng để địa chỉ nằm trên một dòng */
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.4fr 1.4fr 1fr;
+  }
+
+  .footer-grid > :first-child {
+    grid-column: auto;
   }
 }
 

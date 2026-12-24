@@ -23,14 +23,15 @@
   --radius-card: 16px;
   --container: 1120px;
 
-  /* Hình nền đầu trang (đổi ảnh: thay file images/nen-hero.jpg) */
-  --hero-image: url("../images/nen-hero.jpg");
+  /* Hình nền đầu trang. Hiện chưa dùng ảnh: đầu trang là nền gradient + quầng sáng.
+     Muốn thêm ảnh: xem mục "Hình nền đầu trang" trong README.md. */
+  --hero-image: none;
 
   /* Biến phụ, suy ra từ bảng màu trên */
   --bg-rgb: 8 35 45;                 /* --bg dạng số, để pha độ trong suốt */
   --text-gradient: var(--primary);   /* gradient cho cụm chữ nổi bật trong tiêu đề */
   --link: #00B8DB;                   /* link, viền focus, màu dự phòng của chữ gradient */
-  --accent-text: var(--accent);      /* tím cho nhãn phụ và icon nhãn */
+  --accent-text: #B7A0FB;            /* tím của --accent, sáng hơn chút để chữ nhỏ trên thẻ đạt 4.5:1 */
   --border-strong: rgba(255, 255, 255, .28);
   --control-hover: rgba(255, 255, 255, .08);
   --control-active: rgba(255, 255, 255, .12);
@@ -45,15 +46,15 @@
       var(--bg) 100%);
   /* Quầng sáng xanh ở giữa đầu trang (nằm trên ảnh nền và lớp phủ) */
   --hero-glow: radial-gradient(44rem 26rem at 50% 32%, rgba(0, 166, 244, .14), transparent 70%);
-  --nav-bg: rgb(var(--bg-rgb) / .72);
+  --nav-bg: var(--bg);               /* nền đặc: chữ menu luôn rõ khi cuộn qua ảnh, nút sáng màu */
   --footer-bg: rgb(var(--bg-rgb) / .92);
   --button-glow: rgba(0, 184, 219, .55);
   --surface-2: #172A31;              /* lớp thẻ xếp phía sau trong bộ thẻ */
-  --tag-blue: #00A6F4;               /* nhãn Scratch */
+  --tag-blue: #38BDF8;               /* nhãn Scratch, buổi sáng (xanh sáng hơn #00A6F4 để chữ nhỏ đạt 4.5:1) */
   --tag-teal: #00BBA7;               /* nhãn Tin học */
   --deck-shadow: 0 24px 48px -24px rgba(0, 0, 0, .6);
   --input-border: rgba(255, 255, 255, .4);   /* viền ô nhập: tương phản 3.7:1 */
-  --error: #F87171;                          /* chữ báo lỗi: đỏ, chỉ dùng cho lỗi */
+  --error: #FA8F8F;                          /* chữ báo lỗi: đỏ, chỉ dùng cho lỗi */
   --nav-height: 64px;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -72,7 +73,7 @@
 }
 
 /* ---------- Giao diện SÁNG ---------- */
-/* Các màu chữ đều đạt tương phản từ 4.5:1 trên nền sáng */
+/* Các màu chữ đều đạt tương phản từ 4.5:1 trên nền sáng, kể cả chỗ có quầng sáng và đường lưới */
 [data-bs-theme="light"] {
   --bg: #F3F8F9;
   --surface: #FFFFFF;
@@ -85,8 +86,8 @@
 
   --bg-rgb: 243 248 249;
   /* Gradient chữ đậm hơn để đọc rõ trên nền sáng */
-  --text-gradient: linear-gradient(90deg, #0369A1, #0E7490, #0F766E);
-  --link: #0E7490;
+  --text-gradient: linear-gradient(90deg, #036093, #0C637C, #0D6760);
+  --link: #0C637C;
   --accent-text: #6D28D9;
   --border-strong: rgba(8, 35, 45, .28);
   --control-hover: rgba(8, 35, 45, .06);
@@ -101,12 +102,11 @@
       rgb(var(--bg-rgb) / .86) 55%,
       var(--bg) 100%);
   --hero-glow: radial-gradient(44rem 26rem at 50% 32%, rgba(0, 166, 244, .14), transparent 70%);
-  --nav-bg: rgb(var(--bg-rgb) / .8);
   --footer-bg: #E9F2F4;
   --button-glow: rgba(0, 166, 244, .35);
   --surface-2: #E6EFF2;
-  --tag-blue: #0369A1;
-  --tag-teal: #0F766E;
+  --tag-blue: #036093;
+  --tag-teal: #0D6760;
   --deck-shadow: 0 24px 48px -28px rgba(8, 35, 45, .35);
   --input-border: rgba(8, 35, 45, .55);
   --error: #B91C1C;
@@ -491,9 +491,16 @@ body {
 
 .site-nav {
   background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--border);
+}
+
+/* Menu xổ xuống trên điện thoại: cùng nền với thanh menu, có viền và bóng để tách khỏi trang bên dưới */
+@media (max-width: 991.98px) {
+  .site-nav .navbar-collapse {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--deck-shadow);
+  }
 }
 
 .brand {
