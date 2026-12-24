@@ -14,5 +14,4 @@ desktop.ini
 .env.*
 
 # Ảnh mẫu trong design/ chỉ để tham khảo phong cách, không đưa lên GitHub
-design/*
-!design/.gitkeep
+design/
