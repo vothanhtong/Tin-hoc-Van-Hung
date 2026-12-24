@@ -1,0 +1,18 @@
+# Tệp hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tệp trình soạn thảo
+.vscode/
+.idea/
+*.swp
+
+# Nhật ký, biến môi trường
+*.log
+.env
+.env.*
+
+# Ảnh mẫu trong design/ chỉ để tham khảo phong cách, không đưa lên GitHub
+design/*
+!design/.gitkeep

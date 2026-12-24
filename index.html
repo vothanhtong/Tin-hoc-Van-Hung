@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.home.title">Tin học Vạn Hưng – Lớp Tin học, Scratch và AI</title>
+
+  <script>
+    // Mặc định giao diện sáng. Nếu người xem đã chọn sáng/tối hoặc ngôn ngữ thì áp dụng TRƯỚC khi vẽ trang, để không bị nháy màu.
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-bs-theme', theme);
+        if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+      } catch (e) { /* trình duyệt chặn localStorage: dùng mặc định */ }
+    })();
+  </script>
+
+  <!-- Font Inter (Google Fonts tự gửi bộ chữ tiếng Việt), độ đậm 400–700 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <!-- Bootstrap 5.3.3 và Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+
+  <!-- Giao diện riêng -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden-focusable" href="#noi-dung" data-i18n="nav.skip">Bỏ qua menu</a>
+
+  <!-- ===== 1. MENU ===== -->
+  <header class="navbar navbar-expand-lg site-nav">
+    <nav class="container" aria-label="Menu chính" data-i18n-aria="nav.main">
+      <a class="navbar-brand brand" href="#dau-trang"><i class="bi bi-rocket-takeoff-fill brand-icon" aria-hidden="true"></i><span>Tin học <span class="text-gradient">Vạn Hưng</span></span></a>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#dau-trang" aria-current="page" data-i18n="nav.home">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#khoa-hoc" data-i18n="nav.courses">Khóa học</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lich-hoc" data-i18n="nav.schedule">Lịch học</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lien-he" data-i18n="nav.contact">Liên hệ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gioi-thieu" data-i18n="nav.teacher">Người dạy</a></li>
+        </ul>
+        <a class="btn btn-gradient nav-cta" href="#dang-ky" data-i18n="nav.signup">Đăng ký học</a>
+      </div>
+
+      <!-- Nút đổi ngôn ngữ, đổi sáng/tối và nút mở menu (điện thoại) -->
+      <div class="nav-tools">
+        <button id="langToggle" class="tool-btn" type="button"
+                aria-label="English – chuyển sang tiếng Anh" title="English – chuyển sang tiếng Anh">
+          <span class="tool-label">EN</span>
+        </button>
+        <button id="themeToggle" class="tool-btn" type="button"
+                aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button class="navbar-toggler tool-btn" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menu" data-i18n-aria="nav.menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+
+    <!-- ===== 2. ĐẦU TRANG ===== -->
+    <section id="dau-trang" class="section hero" aria-labelledby="hero-title">
+      <!-- Tên lửa trang trí: bay lên một lần khi mở trang (dưới 5 giây) rồi đứng yên -->
+      <div class="hero-rocket" aria-hidden="true"><i class="bi bi-rocket-takeoff-fill"></i></div>
+
+      <div class="container">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Lớp Tin học cho trẻ em Vạn Hưng</p>
+
+        <h1 id="hero-title" class="hero-title">
+          <span class="title-line" data-i18n="hero.titleLine1">Hôm nay con chạm công nghệ,</span>
+          <span class="title-underline" data-i18n="hero.titleLine2">ngày mai con làm chủ tương lai.</span>
+        </h1>
+
+        <p class="hero-desc lead-text" data-i18n="hero.desc">Lớp Tin học buổi tối trong tuần và cuối tuần ngay tại Dốc Đá Trắng, Vạn Hưng. Các em học dùng máy tính, lập trình Scratch và làm quen AI theo lộ trình hợp với từng độ tuổi. Thầy Tòng, người Vạn Hưng, trực tiếp dạy và kèm sát từng em.</p>
+
+        <div class="action-row">
+          <a class="btn btn-gradient" href="#dang-ky">
+            <span data-i18n="hero.trial">Đăng ký học thử</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-ghost" href="#khoa-hoc" data-i18n="hero.viewPath">Xem lộ trình học</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GIẢI PHÁP: câu chuyện của lớp + bộ thẻ khóa học (thẻ vẽ bằng js/courses.js) ===== -->
+    <section id="giai-phap" class="section" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="approach-grid">
+          <div>
+            <p class="eyebrow" data-i18n="approach.eyebrow">Giải pháp</p>
+            <h2 id="approach-title" class="approach-title">
+              <span data-i18n="approach.titleBefore">Mỗi khoá học kết thúc bằng một sản phẩm thật do chính con làm ra.</span>
+              <span class="text-gradient" data-i18n="approach.titleHighlight">Con học để sáng tạo, không chỉ để chơi.</span>
+            </h2>
+            <p class="approach-desc lead-text"><span data-i18n="approach.desc1">Con bắt đầu với</span> <strong data-i18n="approach.descScratch">Scratch</strong><span data-i18n="approach.desc2">: kéo thả khối lệnh để làm hoạt hình, kể chuyện, tự làm trò chơi. Lớn hơn một chút, con làm quen</span> <strong data-i18n="approach.descAi">AI</strong> <span data-i18n="approach.desc3">qua những dự án nhỏ, và học vững</span> <strong data-i18n="approach.descSchool">Tin học theo SGK</strong> <span data-i18n="approach.desc4">để theo kịp chương trình trên lớp.</span></p>
+            <ul class="tag-list" aria-label="Các mảng học" data-i18n-aria="approach.tagsLabel">
+              <li class="tag tag-scratch">Scratch</li>
+              <li class="tag tag-ai">AI</li>
+              <li class="tag tag-school" data-i18n="approach.tagComputing">Tin học</li>
+            </ul>
+            <a class="arrow-link" href="#khoa-hoc">
+              <span data-i18n="approach.link">Xem chi tiết lộ trình</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div id="courseDeck" class="deck" role="region" aria-label="Khóa học tiêu biểu">
+            <div id="deckCards" class="deck-stack" aria-live="polite"></div>
+            <div class="deck-controls">
+              <div id="deckDots" class="deck-dots"></div>
+              <button id="deckPlay" class="deck-play" type="button" aria-label="Tự chuyển thẻ">
+                <i class="bi bi-play-fill" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KHÓA HỌC: hàng nút lọc + lưới thẻ (js/courses.js vẽ từ data.js) ===== -->
+    <section id="khoa-hoc" class="section" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="courses.eyebrow">Lộ trình học</p>
+          <h2 id="courses-title" class="section-title">
+            <span data-i18n="courses.titleBefore">Chọn</span>
+            <span class="text-gradient" data-i18n="courses.titleHighlight">khóa học</span>
+            <span data-i18n="courses.titleAfter">phù hợp</span>
+          </h2>
+          <p class="lead-text" data-i18n="courses.lead">Các khóa Scratch nối tiếp nhau, từ làm quen máy tính đến tự làm dự án và AI. Ba mẹ chọn theo trình độ của con.</p>
+        </div>
+
+        <div id="courseFilters" class="filter-row" role="group"
+             aria-label="Lọc khóa học theo trình độ" data-i18n-aria="courses.filterLabel"></div>
+        <p id="courseCount" class="visually-hidden" role="status"></p>
+        <ul id="courseList" class="course-grid"></ul>
+      </div>
+    </section>
+
+    <!-- ===== LỊCH HỌC: 7 cột, điện thoại 7 hàng (js/main.js vẽ từ data.js) ===== -->
+    <section id="lich-hoc" class="section" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="schedule.eyebrow">Thời gian học</p>
+          <h2 id="schedule-title" class="section-title">
+            <span class="text-gradient" data-i18n="schedule.titleHighlight">Lịch học</span>
+            <span data-i18n="schedule.titleAfter">trong tuần</span>
+          </h2>
+          <p class="lead-text" data-i18n="schedule.lead">Buổi tối học từ thứ 2 đến Chủ nhật. Thứ 7 và Chủ nhật có thêm buổi sáng và buổi chiều. Ba mẹ chọn buổi tiện cho con.</p>
+        </div>
+
+        <ol id="weekGrid" class="week-grid" aria-label="Các buổi học trong tuần" data-i18n-aria="schedule.listLabel"></ol>
+      </div>
+    </section>
+
+    <!-- ===== NGƯỜI DẠY: 2 cột, ảnh | giới thiệu (js/main.js điền từ data.js) ===== -->
+    <section id="gioi-thieu" class="section" aria-labelledby="teacher-title">
+      <div class="container">
+        <div class="teacher-grid">
+          <!-- Ảnh: ghi đường dẫn vào teacher.photo trong data.js; để trống thì hiện khung chờ -->
+          <div id="teacherPhoto" class="teacher-photo">
+            <div class="photo-placeholder">
+              <i class="bi bi-person-bounding-box" aria-hidden="true"></i>
+              <span data-i18n="teacher.photoPending">Ảnh thầy Tòng sẽ được cập nhật</span>
+            </div>
+          </div>
+
+          <div class="teacher-content">
+            <p class="eyebrow" data-i18n="teacher.eyebrow">Về thầy Tòng</p>
+            <h2 id="teacher-title" class="section-title">
+              <span data-i18n="teacher.titleBefore">Gặp gỡ</span>
+              <span class="text-gradient" data-i18n="teacher.titleHighlight">người dạy</span>
+            </h2>
+            <p id="teacherName" class="teacher-name"></p>
+            <p id="teacherRole" class="teacher-role"></p>
+            <div id="teacherStory" class="teacher-story"></div>
+
+            <h3 class="timeline-title" data-i18n="teacher.timelineTitle">Hành trang của thầy</h3>
+            <ol id="teacherTimeline" class="timeline"></ol>
+
+            <div class="action-row action-row-start">
+              <a class="btn btn-gradient" href="#dang-ky">
+                <span data-i18n="hero.trial">Đăng ký học thử</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-ghost" href="https://vothanhtong.github.io/VoThanhTong_Portfolio/" data-contact="cv" target="_blank" rel="noopener">
+                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                <span data-i18n="teacher.cv">Xem CV của thầy</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ĐĂNG KÝ: lời mời | form soạn tin nhắn Zalo (xử lý trong js/signup.js) ===== -->
+    <section id="dang-ky" class="section" aria-labelledby="signup-title">
+      <div class="container">
+        <div class="signup-grid">
+
+          <!-- Cột trái: lời mời, các bước, thông tin lớp -->
+          <div>
+            <p class="eyebrow" data-i18n="signup.eyebrow">Đăng ký học</p>
+            <h2 id="signup-title" class="signup-title">
+              <span data-i18n="signup.titleBefore">Để lại thông tin</span>
+              <span class="text-gradient" data-i18n="signup.titleHighlight">đăng ký</span>
+            </h2>
+            <p class="lead-text" data-i18n="signup.lead">Ba mẹ điền vài thông tin của con, trang sẽ soạn sẵn tin nhắn. Gửi tin nhắn đó qua Zalo, thầy Tòng sẽ nhắn lại để tư vấn khóa học và hẹn buổi học thử.</p>
+
+            <ol class="signup-steps">
+              <li><span class="step-number" aria-hidden="true">1</span><span data-i18n="signup.step1">Điền thông tin của con vào form</span></li>
+              <li><span class="step-number" aria-hidden="true">2</span><span data-i18n="signup.step2">Bấm “Mở Zalo”, tin nhắn được sao chép sẵn</span></li>
+              <li><span class="step-number" aria-hidden="true">3</span><span data-i18n="signup.step3">Dán tin nhắn vào khung chat với thầy và bấm gửi</span></li>
+            </ol>
+
+            <ul class="info-list">
+              <li>
+                <span class="icon-box" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                <span>
+                  <span class="info-label" data-i18n="signup.placeLabel">Địa điểm</span>
+                  <span class="info-value">Dốc Đá Trắng, Vạn Hưng, Khánh Hòa</span>
+                </span>
+              </li>
+              <li>
+                <span class="icon-box" aria-hidden="true"><i class="bi bi-calendar-week"></i></span>
+                <span>
+                  <span class="info-label" data-i18n="signup.timeLabel">Lịch học</span>
+                  <span class="info-value" data-i18n="signup.timeValue">Tối 18h&nbsp;–&#8288;&nbsp;20h từ thứ 2 đến Chủ nhật. Thứ 7, Chủ nhật thêm sáng 7h&nbsp;–&#8288;&nbsp;9h và chiều 14h&nbsp;–&#8288;&nbsp;16h</span>
+                </span>
+              </li>
+            </ul>
+
+            <p class="signup-privacy">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <span data-i18n="signup.privacy">Trang không lưu thông tin của con. Tin nhắn chỉ đến thầy khi ba mẹ tự bấm gửi trong Zalo.</span>
+            </p>
+          </div>
+
+          <!-- Cột phải: form. Không có action, các ô không có name: không gửi dữ liệu đi đâu -->
+          <form id="signupForm" class="signup-form card-surface" novalidate autocomplete="off">
+            <p class="form-note" data-i18n="signup.formNote">Ba mẹ điền đủ 4 mục dưới đây.</p>
+
+            <div class="field">
+              <label class="form-label" for="studentName" data-i18n="signup.nameLabel">Tên học sinh</label>
+              <input id="studentName" class="form-control" type="text" maxlength="50"
+                     autocomplete="off" spellcheck="false" required aria-describedby="studentNameError">
+              <p id="studentNameError" class="field-error" hidden>
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                <span data-i18n="signup.nameError">Vui lòng nhập tên của con.</span>
+              </p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="form-label" for="studentGrade" data-i18n="signup.gradeLabel">Lớp ở trường</label>
+                <select id="studentGrade" class="form-select" required aria-describedby="studentGradeError"></select>
+                <p id="studentGradeError" class="field-error" hidden>
+                  <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                  <span data-i18n="signup.gradeError">Vui lòng chọn lớp.</span>
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="form-label" for="courseChoice" data-i18n="signup.courseLabel">Khóa học muốn học</label>
+                <select id="courseChoice" class="form-select" required aria-describedby="courseChoiceError"></select>
+                <p id="courseChoiceError" class="field-error" hidden>
+                  <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                  <span data-i18n="signup.courseError">Vui lòng chọn khóa học.</span>
+                </p>
+              </div>
+            </div>
+
+            <fieldset class="field" aria-describedby="sessionChoiceError">
+              <legend class="form-label" data-i18n="signup.sessionLabel">Buổi học mong muốn</legend>
+              <div id="sessionChoices" class="option-grid"></div>
+              <p id="sessionChoiceError" class="field-error" hidden>
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                <span data-i18n="signup.sessionError">Vui lòng chọn buổi học.</span>
+              </p>
+            </fieldset>
+
+            <div class="message-box">
+              <p class="message-label" id="messageLabel" data-i18n="signup.previewLabel">Tin nhắn sẽ gửi cho thầy</p>
+              <p id="messagePreview" class="message-preview" aria-labelledby="messageLabel"></p>
+            </div>
+
+            <div class="form-actions">
+              <a id="openZalo" class="btn btn-gradient" href="https://zalo.me/0917772494" data-contact="zalo" target="_blank" rel="noopener">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                <span data-i18n="signup.openZalo">Mở Zalo</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+              <button id="copyMessage" class="btn btn-ghost" type="button">
+                <i class="bi bi-copy" aria-hidden="true"></i>
+                <span data-i18n="signup.copy">Sao chép tin nhắn</span>
+              </button>
+            </div>
+
+            <p id="signupStatus" class="signup-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 9. FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#dau-trang"><i class="bi bi-rocket-takeoff-fill brand-icon" aria-hidden="true"></i><span>Tin học <span class="text-gradient">Vạn Hưng</span></span></a>
+          <p class="footer-about" data-i18n="footer.about">Lớp Tin học, Scratch và AI cho học sinh ở Vạn Hưng, Khánh Hòa.</p>
+        </div>
+
+        <nav aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title" class="footer-heading" data-i18n="footer.quickLinks">Xem nhanh</h2>
+          <ul class="footer-links">
+            <li><a href="#khoa-hoc" data-i18n="nav.courses">Khóa học</a></li>
+            <li><a href="#lich-hoc" data-i18n="nav.schedule">Lịch học</a></li>
+            <li><a href="#gioi-thieu" data-i18n="nav.teacher">Người dạy</a></li>
+            <li><a href="#dang-ky" data-i18n="nav.signup">Đăng ký học</a></li>
+          </ul>
+        </nav>
+
+        <!-- Liên hệ: chỉ hiện link, không in số điện thoại (tránh bị spam) -->
+        <div id="lien-he">
+          <h2 class="footer-heading" data-i18n="footer.contact">Liên hệ</h2>
+          <ul class="footer-links">
+            <li class="footer-item">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>Dốc Đá Trắng, Vạn Hưng, Khánh Hòa</span>
+            </li>
+            <li>
+              <a href="https://zalo.me/0917772494" data-contact="zalo" target="_blank" rel="noopener">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                <span data-i18n="footer.zalo">Nhắn Zalo</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/thanh.tong.378542" data-contact="facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+                <span>Facebook</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:vothanhtong9295@gmail.com" data-contact="email">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <span data-i18n="footer.email">Gửi email</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" data-i18n="footer.teacher">Người dạy</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="https://vothanhtong.github.io/VoThanhTong_Portfolio/" data-contact="cv" target="_blank" rel="noopener">
+                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                <span data-i18n="footer.cv">CV trực tuyến</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/vothanhtong" data-contact="github" target="_blank" rel="noopener">
+                <i class="bi bi-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(mở tab mới)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="mb-0" data-i18n="footer.copy">© Tin học Vạn Hưng · Lớp học tại Dốc Đá Trắng, Vạn Hưng, Khánh Hòa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút liên hệ tròn góc phải dưới: Facebook (nút phụ) ở trên, Zalo (nút chính) ở dưới -->
+  <div class="contact-fabs">
+    <a class="fab fab-facebook" href="https://www.facebook.com/thanh.tong.378542" data-contact="facebook" target="_blank" rel="noopener"
+       aria-label="Facebook thầy Tòng (mở tab mới)" title="Facebook" data-i18n-aria="fab.facebook">
+      <i class="bi bi-facebook" aria-hidden="true"></i>
+    </a>
+    <a class="fab zalo-fab" href="https://zalo.me/0917772494" data-contact="zalo" target="_blank" rel="noopener"
+       aria-label="Nhắn Zalo (mở tab mới)" data-i18n-aria="fab.zalo">Zalo</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous" defer></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/courses.js"></script>
+  <script type="module" src="js/signup.js"></script>
+</body>
+</html>

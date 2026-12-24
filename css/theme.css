@@ -1,0 +1,896 @@
+/* =============================================================
+   theme.css — Màu, font, nền, bo góc của Tin học Vạn Hưng
+   - Giao diện TỐI (mặc định): biến trong :root.
+   - Giao diện SÁNG: biến trong [data-bs-theme="light"] bên dưới.
+   Muốn đổi màu: chỉ sửa các biến, không sửa từng thành phần.
+   ============================================================= */
+
+:root {
+  /* Bảng màu chính (giao diện tối) */
+  --bg: #08232D;
+  --surface: #1D3139;
+  --card: rgba(255, 255, 255, .05);
+  --border: rgba(255, 255, 255, .12);
+  --text: #E9F0F2;
+  --text-soft: #D4D4D8;
+  --text-muted: #9F9FA9;
+  --primary: linear-gradient(90deg, #00A6F4, #00B8DB, #00BBA7);
+  --on-primary: #07232D;
+  --accent: #A78BFA;
+
+  /* Bo góc và khung */
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --container: 1120px;
+
+  /* Hình nền đầu trang (đổi ảnh: thay file images/nen-hero.jpg) */
+  --hero-image: url("../images/nen-hero.jpg");
+
+  /* Biến phụ, suy ra từ bảng màu trên */
+  --bg-rgb: 8 35 45;                 /* --bg dạng số, để pha độ trong suốt */
+  --text-gradient: var(--primary);   /* gradient cho cụm chữ nổi bật trong tiêu đề */
+  --link: #00B8DB;                   /* link, viền focus, màu dự phòng của chữ gradient */
+  --accent-text: var(--accent);      /* tím cho nhãn phụ và icon nhãn */
+  --border-strong: rgba(255, 255, 255, .28);
+  --control-hover: rgba(255, 255, 255, .08);
+  --control-active: rgba(255, 255, 255, .12);
+  --grid-line: rgba(255, 255, 255, .035);
+  --glow-1: rgba(0, 166, 244, .08);
+  --glow-2: rgba(0, 187, 167, .07);
+  --icon-bg: rgba(0, 184, 219, .12);
+  --icon-border: rgba(0, 184, 219, .28);
+  --hero-overlay: linear-gradient(180deg,
+      rgb(var(--bg-rgb) / .72) 0%,
+      rgb(var(--bg-rgb) / .80) 55%,
+      var(--bg) 100%);
+  /* Quầng sáng xanh ở giữa đầu trang (nằm trên ảnh nền và lớp phủ) */
+  --hero-glow: radial-gradient(44rem 26rem at 50% 32%, rgba(0, 166, 244, .14), transparent 70%);
+  --nav-bg: rgb(var(--bg-rgb) / .72);
+  --footer-bg: rgb(var(--bg-rgb) / .92);
+  --button-glow: rgba(0, 184, 219, .55);
+  --surface-2: #172A31;              /* lớp thẻ xếp phía sau trong bộ thẻ */
+  --tag-blue: #00A6F4;               /* nhãn Scratch */
+  --tag-teal: #00BBA7;               /* nhãn Tin học */
+  --deck-shadow: 0 24px 48px -24px rgba(0, 0, 0, .6);
+  --input-border: rgba(255, 255, 255, .4);   /* viền ô nhập: tương phản 3.7:1 */
+  --error: #F87171;                          /* chữ báo lỗi: đỏ, chỉ dùng cho lỗi */
+  --nav-height: 64px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Đưa màu và font vào Bootstrap */
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.6;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text-soft);
+  --bs-heading-color: var(--text);
+  --bs-border-color: var(--border);
+  --bs-link-color: var(--link);
+  --bs-link-hover-color: var(--text);
+  --bs-focus-ring-color: rgba(0, 184, 219, .5);
+  color-scheme: dark;
+}
+
+/* ---------- Giao diện SÁNG ---------- */
+/* Các màu chữ đều đạt tương phản từ 4.5:1 trên nền sáng */
+[data-bs-theme="light"] {
+  --bg: #F3F8F9;
+  --surface: #FFFFFF;
+  --card: #FFFFFF;
+  --border: rgba(8, 35, 45, .12);
+  --text: #08232D;
+  --text-soft: #334A52;
+  --text-muted: #56666C;
+  /* --primary và --on-primary giữ nguyên: nút chính giống nhau ở cả hai giao diện */
+
+  --bg-rgb: 243 248 249;
+  /* Gradient chữ đậm hơn để đọc rõ trên nền sáng */
+  --text-gradient: linear-gradient(90deg, #0369A1, #0E7490, #0F766E);
+  --link: #0E7490;
+  --accent-text: #6D28D9;
+  --border-strong: rgba(8, 35, 45, .28);
+  --control-hover: rgba(8, 35, 45, .06);
+  --control-active: rgba(8, 35, 45, .1);
+  --grid-line: rgba(8, 35, 45, .05);
+  --glow-1: rgba(0, 166, 244, .10);
+  --glow-2: rgba(0, 187, 167, .09);
+  --icon-bg: rgba(0, 166, 244, .10);
+  --icon-border: rgba(14, 116, 144, .25);
+  --hero-overlay: linear-gradient(180deg,
+      rgb(var(--bg-rgb) / .82) 0%,
+      rgb(var(--bg-rgb) / .86) 55%,
+      var(--bg) 100%);
+  --hero-glow: radial-gradient(44rem 26rem at 50% 32%, rgba(0, 166, 244, .14), transparent 70%);
+  --nav-bg: rgb(var(--bg-rgb) / .8);
+  --footer-bg: #E9F2F4;
+  --button-glow: rgba(0, 166, 244, .35);
+  --surface-2: #E6EFF2;
+  --tag-blue: #0369A1;
+  --tag-teal: #0F766E;
+  --deck-shadow: 0 24px 48px -28px rgba(8, 35, 45, .35);
+  --input-border: rgba(8, 35, 45, .55);
+  --error: #B91C1C;
+  --bs-focus-ring-color: rgba(14, 116, 144, .45);
+  color-scheme: light;
+}
+
+/* ---------- Chữ ---------- */
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* H1 luôn là chữ lớn nhất trang */
+h1, .h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+
+h2, .h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+}
+
+h3, .h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lead-text {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.text-muted-soft {
+  color: var(--text-muted);
+}
+
+/* Chỉ tô gradient MỘT cụm từ trong tiêu đề */
+.text-gradient {
+  color: var(--link);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient {
+    background-image: var(--text-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+/* Viền focus rõ ràng khi dùng bàn phím */
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(0, 184, 219, .35);
+  color: var(--text);
+}
+
+/* ---------- Nền trang ---------- */
+
+/* Nền chung: màu --bg và lưới ô mờ */
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+/* Quầng sáng xanh rất nhẹ cho mỗi phần, xen kẽ trái - phải */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 42% at 12% 50%, var(--glow-1), transparent 100%);
+}
+
+.section:nth-of-type(even)::before {
+  background: radial-gradient(ellipse 45% 42% at 88% 50%, var(--glow-2), transparent 100%);
+}
+
+/* Đầu trang. Thứ tự lớp: quầng sáng → lớp phủ (mờ dần xuống --bg) → ảnh nền.
+   Thiếu ảnh thì chỉ còn quầng sáng trên nền --bg. */
+.hero {
+  background-color: var(--bg);
+  background-image: var(--hero-glow), var(--hero-overlay), var(--hero-image);
+  background-size: auto, auto, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Lưới ô phủ khắp đầu trang, nối liền với lưới của các phần bên dưới */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+/* Tên lửa trang trí mờ ở nền đầu trang, tô gradient */
+.hero-rocket {
+  opacity: .16;
+}
+
+[data-bs-theme="light"] .hero-rocket {
+  opacity: .2;
+}
+
+.hero-rocket .bi {
+  color: var(--link);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-rocket .bi {
+    background-image: var(--primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Nhãn nhỏ viết hoa trên tiêu đề, có chấm tròn gradient */
+.eyebrow {
+  color: var(--text-soft);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  background-image: var(--primary);
+  border-radius: 50%;
+}
+
+/* Gạch chân gradient dưới cụm chữ nổi bật của H1 (tự xuống dòng theo chữ) */
+.title-underline {
+  background-image: var(--primary);
+  background-repeat: no-repeat;
+  background-size: 100% .09em;
+  background-position: 0 94%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Phần Giải pháp ---------- */
+
+.approach-desc strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Nhãn mảng học: Scratch xanh dương, AI tím, Tin học xanh ngọc */
+.tag {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.tag-scratch { color: var(--tag-blue); }
+.tag-ai { color: var(--accent-text); }
+.tag-school { color: var(--tag-teal); }
+
+.arrow-link {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.arrow-link:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* Bộ thẻ khóa học xếp chồng */
+.deck-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--deck-shadow);
+}
+
+.deck-stack::before,
+.deck-stack::after {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.deck-label {
+  color: var(--accent-text);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.deck-meta {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.deck-divider {
+  border-color: var(--border);
+  opacity: 1;
+}
+
+.deck-summary {
+  color: var(--text-soft);
+}
+
+.deck-dot span {
+  background: var(--text-muted);
+  border-radius: 999px;
+}
+
+.deck-dot[aria-current="true"] span {
+  background-image: var(--primary);
+}
+
+.deck-play {
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.deck-play:hover {
+  color: var(--text);
+  background: var(--control-hover);
+}
+
+/* ---------- Nút ---------- */
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: .75rem;
+  --bs-btn-border-radius: var(--radius-control);
+}
+
+/* Nút chính: nền gradient, chữ --on-primary ở mọi trạng thái */
+.btn-gradient {
+  --bs-btn-color: var(--on-primary);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-active-color: var(--on-primary);
+  --bs-btn-disabled-color: var(--on-primary);
+  --bs-btn-bg: #00B8DB;
+  --bs-btn-hover-bg: #00B8DB;
+  --bs-btn-active-bg: #00B8DB;
+  --bs-btn-disabled-bg: #00B8DB;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  background-image: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 6px 20px -8px var(--button-glow);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px -8px var(--button-glow);
+}
+
+/* Nút phụ: trong suốt, viền sáng */
+.btn-ghost {
+  --bs-btn-color: var(--text);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: var(--control-hover);
+  --bs-btn-active-bg: var(--control-active);
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-border-color: var(--text-muted);
+  --bs-btn-active-border-color: var(--text-muted);
+}
+
+/* Bootstrap tắt outline của nút và link menu khi focus: bật lại cho bàn phím */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Nút vuông nhỏ trên menu: đổi ngôn ngữ, đổi sáng/tối, mở menu */
+.tool-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  font-size: .875rem;
+}
+
+.tool-btn:hover {
+  background: var(--control-hover);
+  color: var(--text);
+}
+
+/* ---------- Thẻ, ô icon, nhãn ---------- */
+
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.icon-box {
+  background: var(--icon-bg);
+  border: 1px solid var(--icon-border);
+  border-radius: 12px;
+  color: var(--link);
+}
+
+/* Nhãn bo tròn (ví dụ "Lớp học tại Vạn Hưng") */
+.pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.pill .bi {
+  color: var(--accent-text);
+}
+
+/* ---------- Menu ---------- */
+
+.site-nav {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+/* Icon tên lửa cạnh tên trang, tô cùng gradient với chữ nổi bật */
+.brand-icon {
+  color: var(--link);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand-icon {
+    background-image: var(--text-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Link của trang đang xem (Trang chủ): chữ đậm màu hơn, có gạch chân gradient */
+.site-nav .nav-link[aria-current="page"] {
+  color: var(--text);
+}
+
+.site-nav .nav-link[aria-current="page"]::after {
+  background-image: var(--primary);
+  border-radius: 2px;
+}
+
+.site-nav .nav-link {
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  color: var(--text);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+.site-footer a:not(.btn):not(.brand) {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.site-footer a:not(.btn):not(.brand):hover,
+.site-footer a:not(.btn):not(.brand):focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.footer-heading {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+/* Nút liên hệ tròn góc phải dưới */
+.fab {
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .6);
+}
+
+/* Zalo: nút chính, nền gradient */
+.zalo-fab {
+  background-image: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  font-size: .9375rem;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .15) inset;
+}
+
+.zalo-fab:hover,
+.zalo-fab:focus-visible {
+  color: var(--on-primary);
+  filter: brightness(1.08);
+}
+
+/* Facebook: nút phụ, nền đặc có viền (che được chữ phía sau khi cuộn) */
+.fab-facebook {
+  background: var(--surface);
+  color: var(--link);
+  border: 1px solid var(--border-strong);
+  font-size: 1.5rem;
+}
+
+.fab-facebook:hover,
+.fab-facebook:focus-visible {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+/* ---------- Phần Khóa học ---------- */
+
+/* Nút lọc: chưa chọn = nút phụ (trong suốt, viền); đang chọn = nút chính (gradient, chữ --on-primary) */
+.filter-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.filter-btn:hover {
+  background: var(--control-hover);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: #00B8DB;
+  background-image: var(--primary);
+  border-color: transparent;
+  color: var(--on-primary);
+}
+
+/* Nhãn trình độ: tím, dùng cho nhãn phụ */
+.course-level {
+  color: var(--accent-text);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.tick-list {
+  color: var(--text-soft);
+}
+
+.tick-list .bi {
+  color: var(--link);
+}
+
+/* ---------- Phần Lịch học ---------- */
+
+.day-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.day-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.slot {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.slot-sang { color: var(--tag-blue); }
+.slot-chieu { color: var(--accent-text); }
+.slot-toi { color: var(--tag-teal); }
+
+/* Giờ học: chữ thường, màu chữ chính cho dễ đọc */
+.slot-time {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---------- Phần Người dạy ---------- */
+
+.teacher-name {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.teacher-role {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.timeline-title {
+  font-size: 1.25rem;
+}
+
+/* Đường dọc nối các mốc, chấm gradient ở mỗi mốc */
+.timeline-item::after {
+  background: var(--border-strong);
+}
+
+.timeline-item::before {
+  background-image: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline-time {
+  color: var(--link);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.timeline-heading {
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.photo-placeholder {
+  background: var(--card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.photo-placeholder .bi {
+  color: var(--link);
+}
+
+.teacher-img {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.teacher-photo-caption {
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+/* ---------- Trang chi tiết khóa học ---------- */
+
+.detail-subtitle {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.detail-meta {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.detail-heading {
+  font-size: 1.375rem;
+}
+
+/* ---------- Phần đăng ký ---------- */
+
+.step-number {
+  background-image: var(--primary);
+  color: var(--on-primary);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: .875rem;
+}
+
+.signup-steps {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.info-label {
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+.info-value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.signup-privacy {
+  color: var(--text-soft);
+  font-size: .9375rem;
+}
+
+.signup-privacy .bi {
+  color: var(--link);
+}
+
+.form-note {
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+.signup-form .form-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Ô nhập: nền trang, viền đủ đậm để thấy rõ, chữ 16px (điện thoại không tự phóng to) */
+.signup-form .form-control,
+.signup-form .form-select {
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--input-border);
+  border-radius: var(--radius-control);
+  font-size: 1rem;
+}
+
+.signup-form .form-control:focus,
+.signup-form .form-select:focus {
+  border-color: var(--link);
+  box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+}
+
+.signup-form .form-control.is-invalid,
+.signup-form .form-select.is-invalid {
+  border-color: var(--error);
+  background-image: none;   /* bỏ icon đỏ mặc định của Bootstrap, đã có dòng báo lỗi bên dưới */
+}
+
+.signup-form .form-select.is-invalid {
+  background-image: var(--bs-form-select-bg-img);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+/* Ô chọn buổi học */
+.option-tile {
+  background: var(--bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.option-tile:hover {
+  border-color: var(--link);
+}
+
+.option-tile:has(input:checked) {
+  border-color: var(--link);
+  background: var(--icon-bg);
+}
+
+.option-tile .form-check-input {
+  background-color: var(--bg);
+  border-color: var(--input-border);
+}
+
+.option-tile .form-check-input:checked {
+  background-color: var(--link);
+  border-color: var(--link);
+}
+
+/* Khung xem trước tin nhắn */
+.message-box {
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+}
+
+.message-label {
+  color: var(--text-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.message-preview {
+  color: var(--text);
+}
+
+.signup-status {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.signup-status[data-tone="error"] {
+  color: var(--error);
+}
+
+.option-tile:has(input[aria-invalid="true"]) {
+  border-color: var(--error);
+}
